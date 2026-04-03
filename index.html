@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,13 +17,13 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: #f8fafc;
+            background: #fef2f2;
             overflow-x: hidden;
         }
 
-        /* Hero Section with Gradient */
+        /* Hero Section with Light Red Gradient */
         .hero-section {
-            background: linear-gradient(135deg, #0a0f2a 0%, #0f1a3a 40%, #1a2a4f 100%);
+            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 40%, #b91c1c 100%);
             position: relative;
             overflow: hidden;
         }
@@ -32,7 +33,7 @@
             position: absolute;
             width: 150%;
             height: 150%;
-            background: radial-gradient(circle at 20% 30%, rgba(37,99,235,0.2) 0%, transparent 60%);
+            background: radial-gradient(circle at 20% 30%, rgba(248,113,113,0.25) 0%, transparent 60%);
             animation: slowDrift 25s infinite alternate;
             pointer-events: none;
         }
@@ -42,7 +43,7 @@
             100% { transform: translate(10%, 10%); }
         }
 
-        /* Floating Particles */
+        /* Floating Particles - Light Red */
         .particles {
             position: absolute;
             width: 100%;
@@ -53,7 +54,7 @@
 
         .particle {
             position: absolute;
-            background: rgba(59,130,246,0.3);
+            background: rgba(248,113,113,0.4);
             border-radius: 50%;
             animation: float 12s infinite ease-in-out;
         }
@@ -86,12 +87,12 @@
         .logo-icon {
             width: 52px;
             height: 52px;
-            background: linear-gradient(145deg, #2563eb, #1e40af);
+            background: linear-gradient(145deg, #ef4444, #b91c1c);
             border-radius: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+            box-shadow: 0 10px 25px rgba(220,38,38,0.4);
         }
 
         .logo-icon i {
@@ -108,7 +109,7 @@
 
         .logo-text p {
             font-size: 0.7rem;
-            color: #94a3b8;
+            color: #fecaca;
             letter-spacing: 1px;
         }
 
@@ -119,20 +120,20 @@
         }
 
         .nav-links a {
-            color: #e2e8f0;
+            color: #fef2f2;
             text-decoration: none;
             font-weight: 500;
             transition: 0.2s;
         }
 
         .nav-links a:hover {
-            color: #60a5fa;
+            color: #fca5a5;
         }
 
         .scan-nav-btn {
-            background: rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.15);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(59,130,246,0.5);
+            border: 1px solid rgba(248,113,113,0.6);
             padding: 0.6rem 1.3rem;
             border-radius: 50px;
             color: white;
@@ -142,8 +143,8 @@
         }
 
         .scan-nav-btn:hover {
-            background: #2563eb;
-            border-color: #2563eb;
+            background: #ef4444;
+            border-color: #ef4444;
         }
 
         /* Hero Content */
@@ -165,13 +166,13 @@
 
         .hero-badge {
             display: inline-block;
-            background: rgba(59,130,246,0.2);
+            background: rgba(248,113,113,0.25);
             backdrop-filter: blur(4px);
             padding: 0.4rem 1.2rem;
             border-radius: 60px;
             font-size: 0.75rem;
             font-weight: 600;
-            color: #60a5fa;
+            color: #fecaca;
             margin-bottom: 1.5rem;
         }
 
@@ -184,14 +185,14 @@
         }
 
         .hero-text h1 span {
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            background: linear-gradient(135deg, #fca5a5, #fecaca);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
         .hero-text p {
-            color: #cbd5e1;
+            color: #fecaca;
             font-size: 1.1rem;
             line-height: 1.6;
             margin-bottom: 2rem;
@@ -199,7 +200,7 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #2563eb, #1e40af);
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
             border: none;
             padding: 1rem 2rem;
             border-radius: 60px;
@@ -211,12 +212,13 @@
             gap: 10px;
             cursor: pointer;
             transition: all 0.3s;
-            box-shadow: 0 10px 20px rgba(37,99,235,0.3);
+            box-shadow: 0 10px 20px rgba(220,38,38,0.4);
         }
 
         .btn-primary:hover {
             transform: translateY(-3px);
-            box-shadow: 0 20px 30px rgba(37,99,235,0.4);
+            box-shadow: 0 20px 30px rgba(220,38,38,0.5);
+            background: linear-gradient(135deg, #dc2626, #991b1b);
         }
 
         .hero-image {
@@ -268,7 +270,7 @@
 
         .scanner-header {
             padding: 1.2rem 1.5rem;
-            background: #0f172a;
+            background: #7f1d1d;
             color: white;
             display: flex;
             justify-content: space-between;
@@ -290,23 +292,34 @@
             flex: 1;
             padding: 1rem;
             border-radius: 60px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #fecaca;
             font-size: 1rem;
             font-family: monospace;
         }
 
+        .scanner-input-area input:focus {
+            outline: none;
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239,68,68,0.2);
+        }
+
         .btn-scanner {
-            background: #2563eb;
+            background: #ef4444;
             color: white;
             border: none;
             padding: 0.8rem 1.8rem;
             border-radius: 60px;
             font-weight: 600;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-scanner:hover {
+            background: #dc2626;
         }
 
         .scanner-result {
-            background: #f1f5f9;
+            background: #fff5f5;
             border-radius: 32px;
             padding: 1.5rem;
             margin-top: 1rem;
@@ -329,6 +342,7 @@
             align-items: center;
             justify-content: center;
             padding: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
         }
 
         .product-image-modal img {
@@ -345,15 +359,17 @@
         .product-info-modal h3 {
             font-size: 1.4rem;
             margin-bottom: 0.5rem;
+            color: #7f1d1d;
         }
 
         .product-badge {
             display: inline-block;
-            background: #eef2ff;
+            background: #fee2e2;
             padding: 0.2rem 0.8rem;
             border-radius: 30px;
             font-size: 0.7rem;
             font-weight: 600;
+            color: #b91c1c;
             margin-right: 8px;
             margin-bottom: 12px;
         }
@@ -369,18 +385,22 @@
             align-items: center;
             gap: 10px;
             font-size: 0.9rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #fee2e2;
+        }
+
+        .specs-list li i {
+            color: #ef4444;
         }
 
         .price-modal {
             font-size: 1.8rem;
             font-weight: 800;
-            color: #2563eb;
+            color: #b91c1c;
             margin: 1rem 0;
         }
 
         .btn-buy-modal {
-            background: #10b981;
+            background: #ef4444;
             border: none;
             padding: 0.8rem 1.5rem;
             border-radius: 60px;
@@ -388,6 +408,12 @@
             color: white;
             cursor: pointer;
             width: 100%;
+            transition: 0.2s;
+        }
+
+        .btn-buy-modal:hover {
+            background: #dc2626;
+            transform: scale(1.01);
         }
 
         .close-modal {
@@ -396,6 +422,11 @@
             color: white;
             font-size: 1.8rem;
             cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            color: #fca5a5;
         }
 
         /* Featured Products Grid */
@@ -413,10 +444,15 @@
         .section-title h2 {
             font-size: 2.2rem;
             font-weight: 800;
-            background: linear-gradient(135deg, #1e293b, #2563eb);
+            background: linear-gradient(135deg, #7f1d1d, #ef4444);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+        }
+
+        .section-title p {
+            color: #64748b;
+            margin-top: 0.5rem;
         }
 
         .product-grid {
@@ -433,13 +469,13 @@
             transition: all 0.3s;
             box-shadow: 0 10px 25px rgba(0,0,0,0.05);
             cursor: pointer;
-            border: 1px solid #eef2ff;
+            border: 1px solid #fee2e2;
         }
 
         .product-card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 25px 35px rgba(37,99,235,0.15);
-            border-color: #2563eb;
+            box-shadow: 0 25px 35px rgba(239,68,68,0.15);
+            border-color: #ef4444;
         }
 
         .product-card img {
@@ -447,31 +483,34 @@
             height: 120px;
             object-fit: contain;
             margin-bottom: 1rem;
+            border-radius: 20px;
         }
 
         .product-card h3 {
             font-size: 1.1rem;
             margin-bottom: 0.5rem;
+            color: #1e293b;
         }
 
         .product-card .price {
             font-weight: 700;
-            color: #2563eb;
+            color: #b91c1c;
         }
 
         .demo-scan-badge {
             display: inline-block;
-            background: #f1f5f9;
+            background: #fee2e2;
             padding: 0.2rem 0.8rem;
             border-radius: 30px;
             font-size: 0.7rem;
             font-family: monospace;
+            color: #991b1b;
             margin-top: 0.5rem;
         }
 
         .footer {
-            background: #0f172a;
-            color: #94a3b8;
+            background: #7f1d1d;
+            color: #fecaca;
             text-align: center;
             padding: 2rem;
             margin-top: 2rem;
@@ -514,7 +553,7 @@
             <button class="btn-primary" id="heroScannerBtn"><i class="fas fa-qrcode"></i> Launch Scanner</button>
         </div>
         <div class="hero-image">
-            <img src="https://placehold.co/500x450/1e293b/60a5fa?text=Smart+Scanner&font=montserrat" alt="Scanner Preview">
+            <img src="https://placehold.co/500x450/7f1d1d/fca5a5?text=Smart+Scanner&font=montserrat" alt="Scanner Preview">
         </div>
     </div>
 </div>
@@ -698,14 +737,14 @@
         // Build specs list HTML
         let specsHtml = "";
         product.specs.forEach(spec => {
-            specsHtml += `<li><i class="fas fa-check-circle" style="color:#10b981;"></i> ${spec}</li>`;
+            specsHtml += `<li><i class="fas fa-check-circle"></i> ${spec}</li>`;
         });
         
         // Display full product card with image
         scanResultDiv.innerHTML = `
             <div class="product-card-detail">
                 <div class="product-image-modal">
-                    <img src="${product.imageUrl}" alt="${product.imageAlt}" onerror="this.src='https://placehold.co/400x300/2563eb/white?text=${encodeURIComponent(product.name)}'">
+                    <img src="${product.imageUrl}" alt="${product.imageAlt}" onerror="this.src='https://placehold.co/400x300/ef4444/white?text=${encodeURIComponent(product.name)}'">
                 </div>
                 <div class="product-info-modal">
                     <div>
@@ -817,7 +856,7 @@
             card.className = "product-card";
             card.setAttribute("data-barcode", product.barcode);
             card.innerHTML = `
-                <img src="${product.img}" alt="${product.name}" onerror="this.src='https://placehold.co/150x150/2563eb/white?text=${product.name.charAt(0)}'">
+                <img src="${product.img}" alt="${product.name}" onerror="this.src='https://placehold.co/150x150/ef4444/white?text=${product.name.charAt(0)}'">
                 <h3>${product.name}</h3>
                 <div class="price">${product.price}</div>
                 <div class="demo-scan-badge"><i class="fas fa-barcode"></i> ${product.barcode}</div>
@@ -856,3 +895,4 @@
 </script>
 </body>
 </html>
+```
