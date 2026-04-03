@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Popular Electronics | Smart Barcode Scanner</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Gradient */
+        .hero-section {
+            background: linear-gradient(135deg, #0a0f2a 0%, #0f1a3a 40%, #1a2a4f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at 20% 30%, rgba(37,99,235,0.2) 0%, transparent 60%);
+            animation: slowDrift 25s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes slowDrift {
+            0% { transform: translate(-10%, -10%); }
+            100% { transform: translate(10%, 10%); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(59,130,246,0.3);
+            border-radius: 50%;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-40px) translateX(20px); opacity: 0.8; }
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 20;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(145deg, #2563eb, #1e40af);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+        }
+
+        .logo-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .scan-nav-btn {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59,130,246,0.5);
+            padding: 0.6rem 1.3rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .scan-nav-btn:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 3rem 5% 5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(59,130,246,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #60a5fa;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: white;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-text h1 span {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(37,99,235,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px rgba(37,99,235,0.4);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));
+            animation: floatImage 4s ease-in-out infinite;
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Scanner Modal */
+        .scanner-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scanner-container {
+            background: white;
+            border-radius: 48px;
+            width: 90%;
+            max-width: 750px;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .scanner-header {
+            padding: 1.2rem 1.5rem;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 48px 48px 0 0;
+        }
+
+        .scanner-body {
+            padding: 1.5rem;
+        }
+
+        .scanner-input-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .scanner-input-area input {
+            flex: 1;
+            padding: 1rem;
+            border-radius: 60px;
+            border: 1px solid #e2e8f0;
+            font-size: 1rem;
+            font-family: monospace;
+        }
+
+        .btn-scanner {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .scanner-result {
+            background: #f1f5f9;
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        /* Product Display Card */
+        .product-card-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .product-image-modal {
+            flex: 1;
+            min-width: 180px;
+            background: white;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .product-image-modal img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 20px;
+        }
+
+        .product-info-modal {
+            flex: 2;
+        }
+
+        .product-info-modal h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background: #eef2ff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 12px;
+        }
+
+        .specs-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .specs-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .price-modal {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2563eb;
+            margin: 1rem 0;
+        }
+
+        .btn-buy-modal {
+            background: #10b981;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Featured Products Grid */
+        .featured-section {
+            max-width: 1300px;
+            margin: 4rem auto;
+            padding: 0 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            cursor: pointer;
+            border: 1px solid #eef2ff;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px rgba(37,99,235,0.15);
+            border-color: #2563eb;
+        }
+
+        .product-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .product-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card .price {
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .demo-scan-badge {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            margin-top: 0.5rem;
+        }
+
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2rem; }
+            .navbar { flex-direction: column; text-align: center; }
+            .hero-content { flex-direction: column; text-align: center; }
+            .product-card-detail { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero-section">
+    <div class="particles" id="particles"></div>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-microchip"></i></div>
+            <div class="logo-text">
+                <h1>POPULAR</h1>
+                <p>ELECTRONICS</p>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Brands</a>
+            <a href="#">Support</a>
+            <button class="scan-nav-btn" id="navScannerBtn"><i class="fas fa-barcode"></i> Scan Now</button>
+        </div>
+    </nav>
+
+    <div class="hero-content">
+        <div class="hero-text">
+            <div class="hero-badge"><i class="fas fa-bolt"></i> Smart Barcode Technology</div>
+            <h1>Scan Any Product <br><span>Instant Details & Images</span></h1>
+            <p>Use your physical barcode scanner on BK-2026-03-00002, 00003, 00005, 00006, 00007</p>
+            <button class="btn-primary" id="heroScannerBtn"><i class="fas fa-qrcode"></i> Launch Scanner</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://placehold.co/500x450/1e293b/60a5fa?text=Smart+Scanner&font=montserrat" alt="Scanner Preview">
+        </div>
+    </div>
+</div>
+
+<!-- Featured Products -->
+<div class="featured-section">
+    <div class="section-title">
+        <h2>🔥 Popular Products</h2>
+        <p>Click any product to scan & see full details with images</p>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+</div>
+
+<footer class="footer">
+    <p><i class="fas fa-barcode"></i> Popular Electronics — Scan BK-2026-03-00002, 00003, 00005, 00006, 00007 for instant product info</p>
+    <p style="margin-top: 0.5rem;">© 2026 Popular Electronics | Smart Barcode Scanner System</p>
+</footer>
+
+<!-- Scanner Modal -->
+<div id="scannerModal" class="scanner-modal">
+    <div class="scanner-container">
+        <div class="scanner-header">
+            <h3><i class="fas fa-qrcode"></i> Barcode Scanner</h3>
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="scanner-body">
+            <div class="scanner-input-area">
+                <input type="text" id="barcodeInput" placeholder="Scan or type barcode (e.g., BK-2026-03-00003)" autofocus>
+                <button class="btn-scanner" id="submitBarcodeBtn"><i class="fas fa-search"></i> Scan</button>
+            </div>
+            <div id="scanResult" class="scanner-result"></div>
+            <p style="font-size: 0.7rem; color: #64748b; text-align: center; margin-top: 1rem;">
+                <i class="fas fa-info-circle"></i> Supported: BK-2026-03-00002 | BK-2026-03-00003 | BK-2026-03-00005 | BK-2026-03-00006 | BK-2026-03-00007
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // PRODUCT DATABASE WITH IMAGES
+    // Includes: BK-2026-03-00002, 00003, 00005, 00006, 00007
+    // ============================================
+    const productDatabase = {
+        "BK-2026-03-00002": {
+            name: "🌀 Beko AquaWave Washing Machine",
+            brand: "Beko",
+            category: "Washing Machine",
+            price: 649.99,
+            specs: [
+                "9kg Front Load Capacity",
+                "ProSmart Inverter Motor, 1400 RPM",
+                "Steam Hygiene + Anti-Allergy",
+                "A+++ Energy Efficiency",
+                "AquaWave Drum Technology",
+                "AutoDose & Remote Start"
+            ],
+            imageUrl: "https://images.unsplash.com/photo-1626808642875-0aa545482dfb?w=400&h=300&fit=crop",
+            imageAlt: "Washing Machine"
+        },
+        "BK-2026-03-00003": {
+            name: "❄️ Beko FrostGuard Pro Refrigerator",
+            brand: "Beko",
+            category: "Refrigerator",
+            price: 899.99,
+            specs: [
+                "NeoFrost™ Dual Cooling System",
+                "340 Liters Capacity, French Door",
+                "A+++ Energy Rating",
+                "HarvestFresh Technology",
+                "Smart Wi-Fi + Voice Control",
+                "10 Year Compressor Warranty"
+            ],
+            imageUrl: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=400&h=300&fit=crop",
+            imageAlt: "Refrigerator"
+        },
+        "BK-2026-03-00005": {
+            name: "🔥 Grundig Smart Convection Oven",
+            brand: "Grundig",
+            category: "Oven",
+            price: 499.99,
+            specs: [
+                "72 Liters Capacity",
+                "3D Convection System",
+                "Pyrolytic Self-Cleaning",
+                "4.5' TFT Touch Display",
+                "Smart Preheat + Temperature Probe",
+                "Child Lock & Cool Touch Door"
+            ],
+            imageUrl: "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=400&h=300&fit=crop",
+            imageAlt: "Electric Oven"
+        },
+        "BK-2026-03-00006": {
+            name: "🎧 Sony WH-1000XM6 Wireless Headphones",
+            brand: "Sony",
+            category: "Audio",
+            price: 349.99,
+            specs: [
+                "Industry-Leading Noise Cancellation",
+                "30 Hours Battery Life",
+                "LDAC + Hi-Res Audio",
+                "Touch Sensor Controls",
+                "Multipoint Connection",
+                "Comfortable Lightweight Design"
+            ],
+            imageUrl: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop",
+            imageAlt: "Wireless Headphones"
+        },
+        "BK-2026-03-00007": {
+            name: "📺 Samsung QLED 4K Smart TV 65\"",
+            brand: "Samsung",
+            category: "Television",
+            price: 1299.99,
+            specs: [
+                "65-inch QLED 4K Display",
+                "Quantum Dot Technology",
+                "120Hz Refresh Rate",
+                "Dolby Atmos + Object Tracking Sound",
+                "Tizen OS with Smart Hub",
+                "4 HDMI 2.1 Ports"
+            ],
+            imageUrl: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=300&fit=crop",
+            imageAlt: "Smart TV"
+        }
+    };
+
+    // Also add fallback mapping for any variations
+    const barcodeMapping = {
+        "BK-2026-03-00002": "BK-2026-03-00002",
+        "BK-2026-03-00003": "BK-2026-03-00003",
+        "BK-2026-03-00005": "BK-2026-03-00005",
+        "BK-2026-03-00006": "BK-2026-03-00006",
+        "BK-2026-03-00007": "BK-2026-03-00007"
+    };
+
+    // DOM Elements
+    const modal = document.getElementById("scannerModal");
+    const barcodeInput = document.getElementById("barcodeInput");
+    const submitBtn = document.getElementById("submitBarcodeBtn");
+    const scanResultDiv = document.getElementById("scanResult");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const productGrid = document.getElementById("productGrid");
+
+    // Function to display product with image
+    function displayProductInfo(barcode) {
+        let product = productDatabase[barcode];
+        
+        // Try to match if barcode exists in mapping
+        if (!product && barcodeMapping[barcode]) {
+            product = productDatabase[barcodeMapping[barcode]];
+        }
+        
+        // Check for partial matches
+        if (!product) {
+            if (barcode.includes("00002") || barcode === "WASH-002") {
+                product = productDatabase["BK-2026-03-00002"];
+            } else if (barcode.includes("00003") || barcode === "FRIDGE-001") {
+                product = productDatabase["BK-2026-03-00003"];
+            } else if (barcode.includes("00005") || barcode === "OVEN-003") {
+                product = productDatabase["BK-2026-03-00005"];
+            } else if (barcode.includes("00006")) {
+                product = productDatabase["BK-2026-03-00006"];
+            } else if (barcode.includes("00007")) {
+                product = productDatabase["BK-2026-03-00007"];
+            }
+        }
+        
+        if (!product) {
+            scanResultDiv.innerHTML = `
+                <div style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #f59e0b;"></i>
+                    <h4 style="margin: 1rem 0;">Product Not Found</h4>
+                    <p>Barcode: <strong>${barcode}</strong></p>
+                    <p style="font-size: 0.85rem;">Try: BK-2026-03-00002, 00003, 00005, 00006, or 00007</p>
+                </div>
+            `;
+            scanResultDiv.style.display = "block";
+            return;
+        }
+        
+        // Build specs list HTML
+        let specsHtml = "";
+        product.specs.forEach(spec => {
+            specsHtml += `<li><i class="fas fa-check-circle" style="color:#10b981;"></i> ${spec}</li>`;
+        });
+        
+        // Display full product card with image
+        scanResultDiv.innerHTML = `
+            <div class="product-card-detail">
+                <div class="product-image-modal">
+                    <img src="${product.imageUrl}" alt="${product.imageAlt}" onerror="this.src='https://placehold.co/400x300/2563eb/white?text=${encodeURIComponent(product.name)}'">
+                </div>
+                <div class="product-info-modal">
+                    <div>
+                        <span class="product-badge">${product.brand}</span>
+                        <span class="product-badge">${product.category}</span>
+                    </div>
+                    <h3>${product.name}</h3>
+                    <ul class="specs-list">
+                        ${specsHtml}
+                    </ul>
+                    <div class="price-modal">$${product.price.toFixed(2)}</div>
+                    <button class="btn-buy-modal" id="modalBuyBtn"><i class="fas fa-shopping-cart"></i> Buy Now</button>
+                    <p style="font-size: 0.7rem; color: #94a3b8; margin-top: 1rem;"><i class="fas fa-barcode"></i> Scanned: ${barcode}</p>
+                </div>
+            </div>
+        `;
+        scanResultDiv.style.display = "block";
+        
+        // Add buy button functionality
+        const buyBtn = document.getElementById("modalBuyBtn");
+        if (buyBtn) {
+            buyBtn.addEventListener("click", () => {
+                alert(`✅ Added to cart!\n\nProduct: ${product.name}\nPrice: $${product.price.toFixed(2)}\n\nThank you for shopping at Popular Electronics!`);
+            });
+        }
+    }
+
+    // Handle scan/submit
+    function handleScan() {
+        let barcode = barcodeInput.value.trim();
+        if (barcode === "") {
+            alert("Please scan or enter a barcode");
+            return;
+        }
+        displayProductInfo(barcode);
+        barcodeInput.value = "";
+    }
+
+    // Real hardware barcode scanner integration (keyboard input)
+    let scanBuffer = "";
+    let scanTimer = null;
+    
+    document.addEventListener("keydown", (e) => {
+        const activeTag = document.activeElement?.tagName;
+        if (modal.style.display === "flex" && activeTag !== "INPUT") {
+            if (e.key === "Enter") {
+                if (scanBuffer.length > 0) {
+                    barcodeInput.value = scanBuffer;
+                    handleScan();
+                    scanBuffer = "";
+                    if (scanTimer) clearTimeout(scanTimer);
+                }
+                return;
+            }
+            if (e.key.length === 1 && /[a-zA-Z0-9\-]/.test(e.key)) {
+                e.preventDefault();
+                scanBuffer += e.key;
+                if (scanTimer) clearTimeout(scanTimer);
+                scanTimer = setTimeout(() => {
+                    if (scanBuffer.length > 0) {
+                        barcodeInput.value = scanBuffer;
+                        handleScan();
+                        scanBuffer = "";
+                    }
+                }, 60);
+            }
+        }
+    });
+
+    // Event listeners
+    submitBtn.addEventListener("click", handleScan);
+    barcodeInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleScan();
+    });
+
+    function openModal() {
+        modal.style.display = "flex";
+        barcodeInput.value = "";
+        scanResultDiv.style.display = "none";
+        setTimeout(() => barcodeInput.focus(), 100);
+    }
+
+    function closeModal() {
+        modal.style.display = "none";
+        scanBuffer = "";
+    }
+
+    document.getElementById("heroScannerBtn")?.addEventListener("click", openModal);
+    document.getElementById("navScannerBtn")?.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    // Build product grid dynamically
+    function buildProductGrid() {
+        const products = [
+            { barcode: "BK-2026-03-00002", name: "Washing Machine", price: "$649.99", icon: "fa-tint", img: "https://images.unsplash.com/photo-1626808642875-0aa545482dfb?w=150&h=150&fit=crop" },
+            { barcode: "BK-2026-03-00003", name: "Smart Refrigerator", price: "$899.99", icon: "fa-thermometer-half", img: "https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?w=150&h=150&fit=crop" },
+            { barcode: "BK-2026-03-00005", name: "Convection Oven", price: "$499.99", icon: "fa-fire", img: "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=150&h=150&fit=crop" },
+            { barcode: "BK-2026-03-00006", name: "Wireless Headphones", price: "$349.99", icon: "fa-headphones", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=150&h=150&fit=crop" },
+            { barcode: "BK-2026-03-00007", name: "4K Smart TV 65\"", price: "$1299.99", icon: "fa-tv", img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=150&h=150&fit=crop" }
+        ];
+        
+        productGrid.innerHTML = "";
+        products.forEach(product => {
+            const card = document.createElement("div");
+            card.className = "product-card";
+            card.setAttribute("data-barcode", product.barcode);
+            card.innerHTML = `
+                <img src="${product.img}" alt="${product.name}" onerror="this.src='https://placehold.co/150x150/2563eb/white?text=${product.name.charAt(0)}'">
+                <h3>${product.name}</h3>
+                <div class="price">${product.price}</div>
+                <div class="demo-scan-badge"><i class="fas fa-barcode"></i> ${product.barcode}</div>
+            `;
+            card.addEventListener("click", () => {
+                openModal();
+                setTimeout(() => {
+                    displayProductInfo(product.barcode);
+                    barcodeInput.value = product.barcode;
+                }, 200);
+            });
+            productGrid.appendChild(card);
+        });
+    }
+    
+    buildProductGrid();
+
+    // Generate floating particles
+    function createParticles() {
+        const container = document.getElementById("particles");
+        if (!container) return;
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement("div");
+            particle.className = "particle";
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + "px";
+            particle.style.height = size + "px";
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.top = Math.random() * 100 + "%";
+            particle.style.animationDelay = Math.random() * 10 + "s";
+            particle.style.animationDuration = Math.random() * 15 + 8 + "s";
+            container.appendChild(particle);
+        }
+    }
+    createParticles();
+</script>
+</body>
+</html>
